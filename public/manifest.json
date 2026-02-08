@@ -1,0 +1,44 @@
+{
+  "name": "Satix360 - Modern CRM ve Satış Yönetim Platformu",
+  "short_name": "Satix360",
+  "description": "Satış, müşteri destek ve süreçlerinizi tek panelden yönetin. Modern CRM çözümleri, otomasyon ve gerçek zamanlı raporlama.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "orientation": "portrait-primary",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "business",
+    "productivity",
+    "crm",
+    "sales"
+  ],
+  "screenshots": [
+    {
+      "src": "/assets/screenshot-1.jpg",
+      "sizes": "1280x720",
+      "type": "image/jpeg",
+      "label": "Satış Pipeline Yönetimi"
+    },
+    {
+      "src": "/assets/screenshot-2.jpg",
+      "sizes": "1280x720",
+      "type": "image/jpeg",
+      "label": "Müşteri Destek Paneli"
+    }
+  ]
+}

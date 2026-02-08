@@ -1,0 +1,233 @@
+<app-site-header [productName]="productName" [nav]="nav" />
+
+<div class="blog-page">
+  <!-- Hero Section -->
+  <section class="blog-hero">
+    <div class="container">
+      <div class="blog-hero__content">
+        <div class="blog-hero__badge">
+          <svg viewBox="0 0 20 20" fill="currentColor">
+            <path d="M2 5a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V5zm3.293 1.293a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 01-1.414-1.414L7.586 10 5.293 7.707a1 1 0 010-1.414zM11 12a1 1 0 100 2h3a1 1 0 100-2h-3z"/>
+          </svg>
+          <span>Blog & Haberler</span>
+        </div>
+
+        <h1 class="blog-hero__title">
+          CRM ve Satış Dünyasından
+          <span class="gradient-text">Son Gelişmeler</span>
+        </h1>
+
+        <p class="blog-hero__subtitle muted">
+          Müşteri ilişkileri yönetimi, satış stratejileri ve dijital dönüşüm konularında
+          güncel içerikler, trendler ve uzman görüşleri.
+        </p>
+
+        <!-- SVG Illustration -->
+        <div class="blog-hero__art" aria-hidden="true">
+          <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="blogGrad1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="var(--brand-500)" />
+                <stop offset="1" stop-color="var(--violet-600)" />
+              </linearGradient>
+              <linearGradient id="blogGrad2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="var(--accent-500)" />
+                <stop offset="1" stop-color="var(--brand-400)" />
+              </linearGradient>
+            </defs>
+
+            <!-- Document stack -->
+            <rect x="200" y="120" width="180" height="240" rx="12" fill="white" stroke="var(--color-border)" stroke-width="2"/>
+            <rect x="220" y="100" width="180" height="240" rx="12" fill="white" stroke="var(--color-border)" stroke-width="2"/>
+            <rect x="240" y="80" width="180" height="240" rx="12" fill="url(#blogGrad1)" opacity="0.1" stroke="var(--brand-400)" stroke-width="2"/>
+
+            <!-- Active document -->
+            <rect x="260" y="60" width="180" height="240" rx="12" fill="white" stroke="var(--brand-500)" stroke-width="3"/>
+
+            <!-- Document lines -->
+            <line x1="285" y1="100" x2="415" y2="100" stroke="var(--color-border)" stroke-width="3" stroke-linecap="round"/>
+            <line x1="285" y1="130" x2="395" y2="130" stroke="var(--color-border)" stroke-width="3" stroke-linecap="round"/>
+            <line x1="285" y1="160" x2="415" y2="160" stroke="var(--color-border)" stroke-width="3" stroke-linecap="round"/>
+            <line x1="285" y1="190" x2="380" y2="190" stroke="var(--color-border)" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- Highlight effect -->
+            <rect x="285" y="220" width="130" height="12" rx="6" fill="url(#blogGrad2)" opacity="0.3"/>
+
+            <!-- Floating elements -->
+            <circle cx="520" cy="140" r="40" fill="url(#blogGrad1)" opacity="0.15"/>
+            <path d="M510 140 L520 125 L530 140 L520 155 Z" fill="url(#blogGrad1)"/>
+
+            <circle cx="560" cy="240" r="35" fill="url(#blogGrad2)" opacity="0.15"/>
+            <rect x="545" y="230" width="30" height="20" rx="4" fill="url(#blogGrad2)"/>
+
+            <!-- Reading icon -->
+            <circle cx="150" cy="200" r="50" fill="white" stroke="var(--color-border)" stroke-width="2"/>
+            <path d="M135 195 Q150 180 165 195 Q150 210 135 195" fill="none" stroke="var(--brand-500)" stroke-width="3" stroke-linecap="round"/>
+            <line x1="150" y1="210" x2="150" y2="225" stroke="var(--brand-500)" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Posts -->
+  <section class="featured-section section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Öne Çıkan İçerikler</h2>
+        <p class="section-subtitle muted">En çok okunan ve önerilen yazılarımız</p>
+      </div>
+
+      <div class="featured-grid">
+        @for (post of featuredPosts; track post.id) {
+          <article class="featured-card card">
+            @if (post.image) {
+              <div class="featured-card__image">
+                <img [src]="post.image" [alt]="post.title" [title]="post.title" loading="lazy" />
+              </div>
+            }
+
+            <div class="featured-card__content">
+              <div class="featured-card__badge">{{ post.category }}</div>
+
+              <h3 class="featured-card__title">{{ post.title }}</h3>
+
+              <p class="featured-card__excerpt muted">{{ post.excerpt }}</p>
+
+              <div class="featured-card__meta">
+                <div class="meta-item">
+                  <svg viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
+                  </svg>
+                  <span>{{ post.date }}</span>
+                </div>
+                <div class="meta-item">
+                  <svg viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                  </svg>
+                  <span>{{ post.readTime }}</span>
+                </div>
+              </div>
+
+              <a [routerLink]="['/haberler', post.id]" class="featured-card__link">
+                Devamını Oku
+                <svg viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Category Filter -->
+  <section class="filter-section">
+    <div class="container">
+      <div class="category-filter">
+        <div class="category-filter__label">Kategoriler:</div>
+        <div class="category-filter__buttons">
+          @for (category of categories; track category) {
+            <button
+              class="category-btn"
+              [class.category-btn--active]="selectedCategory() === category"
+              (click)="selectCategory(category)"
+              type="button"
+            >
+              {{ category }}
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- All Posts -->
+  <section class="posts-section section">
+    <div class="container">
+      <div class="posts-grid">
+        @for (post of filteredPosts; track post.id) {
+          <article class="post-card card">
+            @if (post.image) {
+              <div class="post-card__image">
+                <img [src]="post.image" [alt]="post.title" [title]="post.title" loading="lazy" />
+              </div>
+            }
+
+            <div class="post-card__body">
+              <div class="post-card__header">
+                <span class="post-card__category">{{ post.category }}</span>
+                <span class="post-card__date muted">{{ post.date }}</span>
+              </div>
+
+              <h3 class="post-card__title">{{ post.title }}</h3>
+
+              <p class="post-card__excerpt muted">{{ post.excerpt }}</p>
+
+              <div class="post-card__footer">
+                <div class="post-card__read-time">
+                  <svg viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                  </svg>
+                  <span>{{ post.readTime }}</span>
+                </div>
+
+                <a [routerLink]="['/haberler', post.id]" class="post-card__link">
+                  Oku
+                  <svg viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+
+      @if (filteredPosts.length === 0) {
+        <div class="empty-state card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <h3>Bu kategoride içerik bulunamadı</h3>
+          <p class="muted">Farklı bir kategori seçerek daha fazla içeriğe ulaşabilirsiniz.</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Newsletter CTA -->
+  <section class="newsletter-section section">
+    <div class="container">
+      <div class="newsletter-box card">
+        <div class="newsletter-box__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+        </div>
+
+        <div class="newsletter-box__content">
+          <h2 class="newsletter-box__title">Bültenimize Abone Olun</h2>
+          <p class="newsletter-box__text muted">
+            CRM, satış ve müşteri deneyimi konularında haftalık içerikler ve özel ipuçları alın.
+          </p>
+        </div>
+
+        <form class="newsletter-form">
+          <input
+            type="email"
+            class="newsletter-input"
+            placeholder="E-posta adresiniz"
+            required
+          />
+          <button type="submit" class="btn btn--primary">
+            Abone Ol
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+
+<app-site-footer [productName]="productName" />

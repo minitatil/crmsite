@@ -1,0 +1,243 @@
+<section
+  class="slider"
+  tabindex="0"
+  role="region"
+  [attr.aria-label]="ariaLabel"
+  (keydown)="onKeydown($event)"
+  (pointerenter)="onPointerEnter()"
+  (pointerleave)="onPointerLeave()"
+  (touchstart)="onTouchStart($event)"
+  (touchend)="onTouchEnd($event)"
+>
+  <div class="frame card">
+    <div class="top">
+      <div class="chips" aria-hidden="true">
+        <span class="chip">Hızlı</span>
+        <span class="chip">Güvenli</span>
+        <span class="chip">Kurumsal</span>
+      </div>
+
+      <div class="controls">
+        <button class="icon-btn" type="button" (click)="prev()" aria-label="Önceki">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button class="icon-btn" type="button" (click)="next()" aria-label="Sonraki">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="viewport">
+      <div class="track" [style.transform]="'translate3d(' + (-100 * index()) + '%, 0, 0)'">
+        @for (s of slides; track s.title) {
+          <article class="slide" [attr.data-theme]="s.theme">
+            <div class="slide__copy">
+              <div class="kicker">{{ s.kicker }}</div>
+              <h3 class="title">{{ s.title }}</h3>
+              <p class="desc muted">{{ s.desc }}</p>
+
+              <div class="dots" role="tablist" aria-label="Slayt seçimi">
+                @for (d of slides; track d.title; let i = $index) {
+                  <button
+                    type="button"
+                    class="dot"
+                    role="tab"
+                    [title]="d.title + ' slaytına git'"
+                    [attr.aria-selected]="i === index()"
+                    [attr.aria-label]="(i + 1) + '. slayt: ' + d.title"
+                    (click)="go(i)"
+                  ></button>
+                }
+              </div>
+            </div>
+
+            <div class="slide__art" aria-hidden="true">
+              @if (s.theme === 'pipeline') {
+                <!-- Custom SVG: Sales pipeline -->
+                <svg class="art" viewBox="0 0 520 340" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="p1" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="var(--brand-500)" />
+                      <stop offset="1" stop-color="var(--violet-500)" />
+                    </linearGradient>
+                    <linearGradient id="p2" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="var(--accent-500)" />
+                      <stop offset="1" stop-color="var(--brand-400)" />
+                    </linearGradient>
+                  </defs>
+
+                  <rect x="18" y="18" width="484" height="304" rx="26" fill="var(--color-surface)" stroke="var(--color-border)" />
+                  <rect x="44" y="46" width="432" height="38" rx="14" fill="var(--color-surface-2)" stroke="var(--color-border)" />
+                  <rect x="64" y="60" width="120" height="10" rx="5" fill="var(--gray-200)" />
+                  <rect x="360" y="56" width="96" height="18" rx="9" fill="url(#p1)" opacity="0.88" />
+
+                  <!-- Columns -->
+                  <g opacity="0.96">
+                    <rect x="44" y="98" width="132" height="206" rx="18" fill="white" stroke="var(--color-border)" />
+                    <rect x="194" y="98" width="132" height="206" rx="18" fill="white" stroke="var(--color-border)" />
+                    <rect x="344" y="98" width="132" height="206" rx="18" fill="white" stroke="var(--color-border)" />
+
+                    <rect x="62" y="114" width="90" height="10" rx="5" fill="var(--gray-200)" />
+                    <rect x="212" y="114" width="90" height="10" rx="5" fill="var(--gray-200)" />
+                    <rect x="362" y="114" width="90" height="10" rx="5" fill="var(--gray-200)" />
+
+                    <!-- Cards -->
+                    <rect x="62" y="140" width="96" height="52" rx="16" fill="color-mix(in srgb, var(--accent-500) 12%, white)" stroke="color-mix(in srgb, var(--accent-500) 28%, transparent)" />
+                    <rect x="62" y="200" width="96" height="52" rx="16" fill="color-mix(in srgb, var(--brand-500) 10%, white)" stroke="color-mix(in srgb, var(--brand-500) 26%, transparent)" />
+
+                    <rect x="212" y="152" width="96" height="52" rx="16" fill="color-mix(in srgb, var(--brand-500) 12%, white)" stroke="color-mix(in srgb, var(--brand-500) 28%, transparent)" />
+                    <rect x="212" y="214" width="96" height="52" rx="16" fill="color-mix(in srgb, var(--accent-500) 10%, white)" stroke="color-mix(in srgb, var(--accent-500) 26%, transparent)" />
+
+                    <rect x="362" y="168" width="96" height="62" rx="18" fill="url(#p2)" opacity="0.20" stroke="color-mix(in srgb, var(--accent-500) 32%, transparent)" />
+                    <rect x="372" y="178" width="76" height="10" rx="5" fill="url(#p2)" opacity="0.9" />
+                    <rect x="372" y="196" width="56" height="8" rx="4" fill="var(--gray-0)" opacity="0.9" />
+                  </g>
+
+                  <!-- Flow line -->
+                  <path
+                    d="M88 266 C150 266, 150 260, 220 248 S340 220, 410 220"
+                    fill="none"
+                    stroke="url(#p1)"
+                    stroke-width="10"
+                    stroke-linecap="round"
+                    opacity="0.16"
+                  />
+                  <path
+                    d="M88 266 C150 266, 150 260, 220 248 S340 220, 410 220"
+                    fill="none"
+                    stroke="url(#p1)"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                    opacity="0.95"
+                  />
+                </svg>
+              }
+
+              @if (s.theme === 'inbox') {
+                <!-- Custom SVG: Support inbox -->
+                <svg class="art" viewBox="0 0 520 340" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="i1" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="var(--brand-500)" />
+                      <stop offset="1" stop-color="var(--violet-500)" />
+                    </linearGradient>
+                    <linearGradient id="i2" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="var(--accent-500)" />
+                      <stop offset="1" stop-color="var(--brand-400)" />
+                    </linearGradient>
+                  </defs>
+
+                  <rect x="18" y="18" width="484" height="304" rx="26" fill="var(--color-surface)" stroke="var(--color-border)" />
+                  <rect x="44" y="46" width="432" height="38" rx="14" fill="var(--color-surface-2)" stroke="var(--color-border)" />
+                  <rect x="64" y="60" width="150" height="10" rx="5" fill="var(--gray-200)" />
+                  <rect x="356" y="56" width="120" height="18" rx="9" fill="color-mix(in srgb, var(--brand-500) 18%, transparent)" stroke="color-mix(in srgb, var(--brand-500) 32%, transparent)" />
+
+                  <!-- Left list -->
+                  <rect x="44" y="98" width="170" height="206" rx="18" fill="white" stroke="var(--color-border)" />
+                  <g>
+                    <rect x="62" y="120" width="132" height="46" rx="14" fill="color-mix(in srgb, var(--accent-500) 10%, white)" stroke="color-mix(in srgb, var(--accent-500) 24%, transparent)" />
+                    <rect x="74" y="134" width="84" height="8" rx="4" fill="var(--gray-200)" />
+                    <rect x="74" y="148" width="64" height="7" rx="3.5" fill="var(--gray-100)" />
+
+                    <rect x="62" y="174" width="132" height="46" rx="14" fill="color-mix(in srgb, var(--brand-500) 8%, white)" stroke="color-mix(in srgb, var(--brand-500) 22%, transparent)" />
+                    <rect x="74" y="188" width="92" height="8" rx="4" fill="var(--gray-200)" />
+                    <rect x="74" y="202" width="58" height="7" rx="3.5" fill="var(--gray-100)" />
+
+                    <rect x="62" y="228" width="132" height="46" rx="14" fill="white" stroke="var(--color-border)" />
+                    <rect x="74" y="242" width="78" height="8" rx="4" fill="var(--gray-200)" />
+                    <rect x="74" y="256" width="64" height="7" rx="3.5" fill="var(--gray-100)" />
+                  </g>
+
+                  <!-- Right conversation -->
+                  <rect x="232" y="98" width="244" height="206" rx="18" fill="white" stroke="var(--color-border)" />
+                  <rect x="252" y="124" width="172" height="44" rx="16" fill="color-mix(in srgb, var(--brand-500) 10%, white)" stroke="color-mix(in srgb, var(--brand-500) 24%, transparent)" />
+                  <rect x="252" y="178" width="204" height="44" rx="16" fill="color-mix(in srgb, var(--accent-500) 12%, white)" stroke="color-mix(in srgb, var(--accent-500) 26%, transparent)" />
+                  <rect x="252" y="232" width="150" height="44" rx="16" fill="white" stroke="var(--color-border)" />
+
+                  <!-- SLA tag -->
+                  <rect x="356" y="110" width="108" height="24" rx="12" fill="url(#i1)" opacity="0.88" />
+                  <path d="M380 122l6 6 12-14" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" />
+
+                  <!-- Pulse dot -->
+                  <circle cx="476" cy="68" r="6" fill="url(#i2)" />
+                  <circle cx="476" cy="68" r="12" fill="url(#i2)" opacity="0.15" />
+                </svg>
+              }
+
+              @if (s.theme === 'analytics') {
+                <!-- Custom SVG: Analytics dashboard -->
+                <svg class="art" viewBox="0 0 520 340" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="a1" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="var(--brand-500)" />
+                      <stop offset="1" stop-color="var(--violet-500)" />
+                    </linearGradient>
+                    <linearGradient id="a2" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="var(--accent-500)" />
+                      <stop offset="1" stop-color="var(--brand-400)" />
+                    </linearGradient>
+                  </defs>
+
+                  <rect x="18" y="18" width="484" height="304" rx="26" fill="var(--color-surface)" stroke="var(--color-border)" />
+
+                  <g>
+                    <rect x="44" y="46" width="432" height="88" rx="18" fill="white" stroke="var(--color-border)" />
+                    <rect x="66" y="70" width="120" height="10" rx="5" fill="var(--gray-200)" />
+                    <rect x="66" y="90" width="72" height="26" rx="13" fill="url(#a1)" opacity="0.9" />
+                    <rect x="154" y="92" width="54" height="8" rx="4" fill="var(--gray-100)" />
+
+                    <rect x="252" y="66" width="204" height="56" rx="16" fill="var(--color-surface-2)" stroke="var(--color-border)" />
+                    <rect x="274" y="84" width="76" height="10" rx="5" fill="var(--gray-200)" />
+                    <rect x="274" y="102" width="112" height="8" rx="4" fill="var(--gray-100)" />
+                    <circle cx="418" cy="94" r="16" fill="color-mix(in srgb, var(--accent-500) 18%, transparent)" stroke="color-mix(in srgb, var(--accent-500) 34%, transparent)" />
+                    <path d="M412 94l5 5 9-11" fill="none" stroke="var(--accent-500)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                  </g>
+
+                  <rect x="44" y="146" width="432" height="158" rx="18" fill="white" stroke="var(--color-border)" />
+
+                  <!-- Grid -->
+                  <g opacity="0.55">
+                    <path d="M76 274H444" stroke="var(--gray-200)" />
+                    <path d="M76 246H444" stroke="var(--gray-200)" />
+                    <path d="M76 218H444" stroke="var(--gray-200)" />
+                    <path d="M76 190H444" stroke="var(--gray-200)" />
+                  </g>
+
+                  <!-- Area + line -->
+                  <path
+                    d="M76 268 C128 240, 160 252, 206 218 S298 182, 332 200 S406 196, 444 166 L444 304 L76 304 Z"
+                    fill="url(#a1)"
+                    opacity="0.12"
+                  />
+                  <path
+                    d="M76 268 C128 240, 160 252, 206 218 S298 182, 332 200 S406 196, 444 166"
+                    fill="none"
+                    stroke="url(#a2)"
+                    stroke-width="8"
+                    stroke-linecap="round"
+                    opacity="0.18"
+                  />
+                  <path
+                    d="M76 268 C128 240, 160 252, 206 218 S298 182, 332 200 S406 196, 444 166"
+                    fill="none"
+                    stroke="url(#a2)"
+                    stroke-width="3.5"
+                    stroke-linecap="round"
+                  />
+
+                  <circle cx="206" cy="218" r="5" fill="url(#a2)" />
+                  <circle cx="332" cy="200" r="5" fill="url(#a2)" />
+                  <circle cx="444" cy="166" r="5" fill="url(#a2)" />
+                </svg>
+              }
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+</section>

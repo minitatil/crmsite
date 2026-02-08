@@ -1,0 +1,232 @@
+<div class="page">
+  <app-site-header [productName]="productName" [nav]="nav"></app-site-header>
+
+  <main>
+    <section class="hero" aria-label="Giriş">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <div class="eyebrow">
+            <span class="eyebrow__dot" aria-hidden="true"></span>
+            Bitrix24 benzeri — daha yalın, daha hızlı
+          </div>
+
+          <h1 class="hero__title">
+            Satış, destek ve süreçlerinizi
+            <span class="hero__accent">tek panelden</span> yönetin.
+          </h1>
+          <p class="hero__subtitle muted">
+            Kurumsal ekipler için modern CRM: pipeline, ticket, otomasyon ve raporlama tek yerde.
+          </p>
+
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="/iletisim">Ücretsiz Demo</a>
+            <a class="btn btn--ghost" href="/fiyatlandirma">Fiyatları Görüntüle</a>
+          </div>
+
+          <div class="hero__meta">
+            <div class="meta">
+              <div class="meta__label">Kurulum</div>
+              <div class="meta__value">Aynı gün</div>
+            </div>
+            <div class="meta">
+              <div class="meta__label">Raporlama</div>
+              <div class="meta__value">Gerçek zamanlı</div>
+            </div>
+            <div class="meta">
+              <div class="meta__label">Güvenlik</div>
+              <div class="meta__value">Rol bazlı</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__art">
+          <app-hero-slider></app-hero-slider>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof">
+      <div class="container proof__inner">
+        <div class="proof__label muted">Ekiplerin kullandığı modüller</div>
+        <div class="proof__chips">
+          <span class="chip">Satış</span>
+          <span class="chip">Müşteri Destek</span>
+          <span class="chip">Pazarlama</span>
+          <span class="chip">Proje</span>
+          <span class="chip">Raporlama</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section section">
+      <div class="container">
+        <div class="stats-grid">
+          @for (stat of stats; track stat.value) {
+            <div class="stat-card card">
+              <div class="stat-card__value">{{ stat.value }}</div>
+              <div class="stat-card__label muted">{{ stat.label }}</div>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="ozellikler" class="section">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">Modern CRM deneyimi</h2>
+          <p class="muted">Kurumsal ihtiyaçlara göre tasarlanmış modüller ve akıllı otomasyon.</p>
+        </div>
+
+        <div class="features">
+          @for (f of featureList; track f.title) {
+            <article class="card feature">
+              <div class="feature__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M7 7h10M7 12h6M7 17h8"
+                    stroke="url(#grad)"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z"
+                    fill="none"
+                    stroke="var(--color-border)"
+                    stroke-width="1.5"
+                  />
+                  <defs>
+                    <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="var(--brand-500)" />
+                      <stop offset="1" stop-color="var(--accent-500)" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+              <h3 class="feature__title">{{ f.title }}</h3>
+              <p class="feature__desc muted">{{ f.desc }}</p>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="entegrasyonlar" class="section section--alt">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">Entegrasyonlar</h2>
+          <p class="muted">API / webhook ile şirketinizdeki sistemlere bağlanın; veri akışını otomatikleştirin.</p>
+        </div>
+
+        <div class="integrations">
+          <div class="card integrations__panel">
+            <div class="integrations__tags">
+              <span class="tag">E‑posta</span>
+              <span class="tag">ERP</span>
+              <span class="tag">Muhasebe</span>
+              <span class="tag">WhatsApp</span>
+              <span class="tag">Form</span>
+              <span class="tag">Webhook</span>
+              <span class="tag">REST API</span>
+            </div>
+            <p class="muted integrations__note">İhtiyaca göre özel entegrasyon geliştirme desteği.</p>
+          </div>
+
+          <div class="integrations__art" aria-hidden="true">
+            <!-- Custom SVG illustration: Integrations / Connectors -->
+            <svg class="illu illu--small" viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="var(--brand-500)" />
+                  <stop offset="1" stop-color="var(--violet-500)" />
+                </linearGradient>
+                <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="var(--accent-500)" />
+                  <stop offset="1" stop-color="var(--brand-400)" />
+                </linearGradient>
+              </defs>
+
+              <rect x="70" y="70" width="500" height="280" rx="28" fill="var(--color-surface)" stroke="var(--color-border)" />
+              <circle cx="170" cy="150" r="46" fill="white" stroke="var(--color-border)" />
+              <circle cx="170" cy="150" r="28" fill="url(#g1)" opacity="0.9" />
+
+              <circle cx="470" cy="150" r="46" fill="white" stroke="var(--color-border)" />
+              <circle cx="470" cy="150" r="28" fill="url(#g2)" opacity="0.9" />
+
+              <circle cx="320" cy="270" r="52" fill="white" stroke="var(--color-border)" />
+              <path d="M300 270h40" stroke="url(#g1)" stroke-width="10" stroke-linecap="round" />
+              <path d="M320 250v40" stroke="url(#g2)" stroke-width="10" stroke-linecap="round" />
+
+              <path d="M210 150h220" stroke="color-mix(in srgb, var(--brand-500) 25%, transparent)" stroke-width="14" stroke-linecap="round" />
+              <path d="M210 150h220" stroke="url(#g1)" stroke-width="6" stroke-linecap="round" />
+
+              <path d="M185 185l100 70" stroke="color-mix(in srgb, var(--accent-500) 30%, transparent)" stroke-width="10" stroke-linecap="round" />
+              <path d="M455 185l-100 70" stroke="color-mix(in srgb, var(--brand-500) 30%, transparent)" stroke-width="10" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section section section--alt">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">Müşterilerimiz Ne Diyor?</h2>
+          <p class="muted">Gerçek kullanıcılardan gelen yorumlar</p>
+        </div>
+
+        <div class="testimonials-grid">
+          @for (testimonial of testimonials; track testimonial.author) {
+            <div class="testimonial-card card">
+              <div class="testimonial-card__quote">
+                <svg class="quote-icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                </svg>
+                <p>{{ testimonial.quote }}</p>
+              </div>
+              <div class="testimonial-card__author">
+                <div class="author-avatar">
+                  {{ testimonial.author.charAt(0) }}
+                </div>
+                <div class="author-info">
+                  <div class="author-name">{{ testimonial.author }}</div>
+                  <div class="author-position muted">{{ testimonial.position }}</div>
+                  <div class="author-company muted">{{ testimonial.company }}</div>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Trusted Companies -->
+    <section class="trusted-section section">
+      <div class="container">
+        <div class="trusted__label muted">Güvenilir şirketler tarafından kullanılıyor</div>
+        <div class="trusted-logos">
+          @for (company of trustedCompanies; track company) {
+            <div class="trusted-logo">{{ company }}</div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container cta__inner card">
+        <div>
+          <h2 class="cta__title">Bir demo planlayalım</h2>
+          <p class="muted">Süreçlerinizi dinleyelim, size en uygun kurulumu birlikte çıkaralım.</p>
+        </div>
+        <div class="cta__actions">
+          <a class="btn btn--primary" href="mailto:sales@satix360.com?subject=Demo%20planlama">Demo randevusu</a>
+          <a class="btn btn--ghost" href="mailto:support@satix360.com?subject=Soru">Soru sor</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <app-site-footer [productName]="productName"></app-site-footer>
+</div>

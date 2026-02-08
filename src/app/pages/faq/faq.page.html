@@ -1,0 +1,176 @@
+<app-site-header [productName]="productName" [nav]="nav" />
+
+<div class="faq-page">
+  <!-- Hero Section -->
+  <section class="faq-hero">
+    <div class="container">
+      <div class="faq-hero__content">
+        <h1 class="faq-hero__title">Sıkça Sorulan Sorular</h1>
+        <p class="faq-hero__subtitle muted">
+          Merak ettiklerinize hızlı cevaplar. Bulamadığınız bir soru varsa bize ulaşın.
+        </p>
+
+        <!-- Search Box (UI only) -->
+        <div class="faq-search">
+          <svg class="faq-search__icon" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/>
+          </svg>
+          <input type="text" placeholder="Bir soru arayın..." class="faq-search__input" />
+        </div>
+
+        <!-- Hero SVG Illustration -->
+        <div class="faq-hero__illustration">
+          <svg viewBox="0 0 600 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="faqGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:var(--brand-500);stop-opacity:1" />
+                <stop offset="100%" style="stop-color:var(--violet-500);stop-opacity:1" />
+              </linearGradient>
+              <linearGradient id="faqGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:var(--violet-500);stop-opacity:1" />
+                <stop offset="100%" style="stop-color:var(--brand-500);stop-opacity:1" />
+              </linearGradient>
+            </defs>
+
+            <!-- Question marks floating -->
+            <g opacity="0.15">
+              <circle cx="80" cy="80" r="50" fill="url(#faqGrad1)"/>
+              <circle cx="520" cy="220" r="45" fill="url(#faqGrad2)"/>
+              <circle cx="480" cy="60" r="35" fill="url(#faqGrad1)"/>
+              <circle cx="120" cy="240" r="40" fill="url(#faqGrad2)"/>
+            </g>
+
+            <!-- Central illustration - FAQ book/document -->
+            <g transform="translate(200, 50)">
+              <!-- Book base -->
+              <rect x="0" y="0" width="200" height="180" rx="12" fill="white" stroke="var(--color-border)" stroke-width="2"/>
+
+              <!-- Book spine shadow -->
+              <rect x="8" y="8" width="8" height="180" rx="4" fill="var(--color-bg-subtle)"/>
+
+              <!-- Question marks on book -->
+              <text x="100" y="80" font-size="80" font-weight="900" fill="url(#faqGrad1)" text-anchor="middle">?</text>
+
+              <!-- Small decorative lines -->
+              <line x1="40" y1="120" x2="160" y2="120" stroke="var(--color-border)" stroke-width="3" stroke-linecap="round"/>
+              <line x1="40" y1="140" x2="140" y2="140" stroke="var(--color-border)" stroke-width="3" stroke-linecap="round"/>
+              <line x1="40" y1="160" x2="160" y2="160" stroke="var(--color-border)" stroke-width="3" stroke-linecap="round"/>
+            </g>
+
+            <!-- Floating Q icons -->
+            <g transform="translate(100, 120)">
+              <circle cx="0" cy="0" r="28" fill="white" stroke="url(#faqGrad1)" stroke-width="3"/>
+              <text x="0" y="12" font-size="32" font-weight="900" fill="url(#faqGrad1)" text-anchor="middle">Q</text>
+            </g>
+
+            <g transform="translate(480, 140)">
+              <circle cx="0" cy="0" r="32" fill="white" stroke="url(#faqGrad2)" stroke-width="3"/>
+              <text x="0" y="12" font-size="36" font-weight="900" fill="url(#faqGrad2)" text-anchor="middle">A</text>
+            </g>
+
+            <!-- Connection lines -->
+            <path d="M 128 120 Q 180 100 200 80" stroke="url(#faqGrad1)" stroke-width="2" stroke-dasharray="5,5" opacity="0.4"/>
+            <path d="M 480 140 Q 440 120 400 110" stroke="url(#faqGrad2)" stroke-width="2" stroke-dasharray="5,5" opacity="0.4"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category Filter -->
+  <section class="category-filter-section">
+    <div class="container">
+      <div class="category-filter">
+        @for (cat of categories; track cat.id) {
+          <button
+            type="button"
+            class="category-btn"
+            [class.category-btn--active]="selectedCategory() === cat.id"
+            (click)="selectCategory(cat.id)">
+            {{ cat.label }}
+          </button>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Content -->
+  <section class="faq-content-section section">
+    <div class="container">
+      @for (group of categoryGroups; track group.category) {
+        <div class="faq-group">
+          @if (selectedCategory() === 'all') {
+            <h2 class="faq-group__title">{{ group.category }}</h2>
+          }
+
+          <div class="faq-list">
+            @for (item of group.items; track item.id) {
+              <details class="faq-item card">
+                <summary class="faq-item__question">
+                  <span class="faq-item__q-text">{{ item.question }}</span>
+                  <svg class="faq-item__icon" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                  </svg>
+                </summary>
+                <div class="faq-item__answer muted">
+                  {{ item.answer }}
+                </div>
+              </details>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="faq-stats-section section section--alt">
+    <div class="container">
+      <div class="faq-stats">
+        <div class="stat-card card">
+          <div class="stat-card__value">21</div>
+          <div class="stat-card__label muted">Toplam Soru</div>
+        </div>
+        <div class="stat-card card">
+          <div class="stat-card__value">5</div>
+          <div class="stat-card__label muted">Kategori</div>
+        </div>
+        <div class="stat-card card">
+          <div class="stat-card__value">%98</div>
+          <div class="stat-card__label muted">Çözüm Oranı</div>
+        </div>
+        <div class="stat-card card">
+          <div class="stat-card__value">&lt;2dk</div>
+          <div class="stat-card__label muted">Ort. Cevap</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="faq-cta-section section">
+    <div class="container">
+      <div class="faq-cta card">
+        <div class="faq-cta__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+
+        <div class="faq-cta__content">
+          <h2 class="faq-cta__title">Cevabını Bulamadınız mı?</h2>
+          <p class="faq-cta__text muted">
+            Ekibimiz size yardımcı olmak için burada. Sorularınızı bize iletin, en kısa sürede dönüş yapalım.
+          </p>
+        </div>
+
+        <div class="faq-cta__actions">
+          <a href="/iletisim" class="btn btn--primary">İletişime Geçin</a>
+          <a href="mailto:support@satix360.com" class="btn btn--ghost">E-posta Gönderin</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<app-site-footer [productName]="productName" />

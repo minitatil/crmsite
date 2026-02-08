@@ -1,0 +1,187 @@
+<app-site-header [productName]="productName" [nav]="nav" />
+
+<div class="blog-detail-page">
+  @if (post(); as article) {
+    <!-- Hero Section -->
+    <section class="blog-detail-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a [routerLink]="['/haberler']">Haberler</a>
+          <span>/</span>
+          <span>{{ article.category }}</span>
+        </div>
+
+        <div class="blog-detail-hero__content">
+          <span class="category-badge">{{ article.category }}</span>
+
+          <h1 class="blog-detail-hero__title">{{ article.title }}</h1>
+
+          <div class="blog-detail-hero__meta">
+            <div class="author-info">
+              <img [src]="article.author.avatar" [alt]="article.author.name" [title]="article.author.name" class="author-avatar" />
+              <div class="author-details">
+                <div class="author-name">{{ article.author.name }}</div>
+                <div class="author-bio muted">{{ article.author.bio }}</div>
+              </div>
+            </div>
+
+            <div class="meta-items">
+              <div class="meta-item">
+                <svg viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
+                </svg>
+                <span>{{ article.date }}</span>
+              </div>
+              <div class="meta-item">
+                <svg viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                </svg>
+                <span>{{ article.readTime }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        @if (article.image) {
+          <div class="blog-detail-hero__image">
+            <img [src]="article.image" [alt]="article.title" [title]="article.title" />
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="blog-content-section section">
+      <div class="container">
+        <div class="blog-content-wrapper">
+          <article class="blog-content card">
+            <div class="blog-content__body" [innerHTML]="article.content"></div>
+
+            <!-- Tags -->
+            <div class="blog-content__tags">
+              <div class="tags-label">Etiketler:</div>
+              <div class="tags-list">
+                @for (tag of article.tags; track tag) {
+                  <span class="tag">{{ tag }}</span>
+                }
+              </div>
+            </div>
+
+            <!-- Share -->
+            <div class="blog-content__share">
+              <div class="share-label">Paylaş:</div>
+              <div class="share-buttons">
+                <button class="share-btn share-btn--twitter" type="button">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
+                  </svg>
+                  Twitter
+                </button>
+                <button class="share-btn share-btn--linkedin" type="button">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
+                    <circle cx="4" cy="4" r="2"/>
+                  </svg>
+                  LinkedIn
+                </button>
+                <button class="share-btn share-btn--facebook" type="button">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+                  </svg>
+                  Facebook
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Sidebar -->
+          <aside class="blog-sidebar">
+            <!-- Author Card -->
+            <div class="author-card card">
+              <img [src]="article.author.avatar" [alt]="article.author.name" [title]="article.author.name + ' - Yazar'" class="author-card__avatar" />
+              <h3 class="author-card__name">{{ article.author.name }}</h3>
+              <p class="author-card__bio muted">{{ article.author.bio }}</p>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="newsletter-card card">
+              <h3 class="newsletter-card__title">Bültene Abone Olun</h3>
+              <p class="newsletter-card__text muted">
+                Haftalık CRM ve satış ipuçları alın.
+              </p>
+              <form class="newsletter-card__form">
+                <input type="email" placeholder="E-posta" required />
+                <button type="submit" class="btn btn--primary btn--sm">Abone Ol</button>
+              </form>
+            </div>
+
+            <!-- Popular Posts -->
+            <div class="popular-card card">
+              <h3 class="popular-card__title">Popüler Yazılar</h3>
+              <div class="popular-list">
+                @for (related of relatedPosts(); track related.id) {
+                  <a [routerLink]="['/haberler', related.id]" class="popular-item">
+                    <span class="popular-item__category">{{ related.category }}</span>
+                    <h4 class="popular-item__title">{{ related.title }}</h4>
+                    <span class="popular-item__date muted">{{ related.date }}</span>
+                  </a>
+                }
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Posts -->
+    @if (relatedPosts().length > 0) {
+      <section class="related-section section">
+        <div class="container">
+          <h2 class="section-title">İlgili Yazılar</h2>
+
+          <div class="related-grid">
+            @for (related of relatedPosts(); track related.id) {
+              <article class="related-card card">
+                @if (related.image) {
+                  <div class="related-card__image">
+                    <img [src]="related.image" [alt]="related.title" [title]="related.title" loading="lazy" />
+                  </div>
+                }
+
+                <div class="related-card__content">
+                  <span class="related-card__category">{{ related.category }}</span>
+                  <h3 class="related-card__title">{{ related.title }}</h3>
+                  <p class="related-card__excerpt muted">{{ related.excerpt }}</p>
+
+                  <a [routerLink]="['/haberler', related.id]" class="related-card__link">
+                    Devamını Oku
+                    <svg viewBox="0 0 20 20" fill="currentColor">
+                      <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                    </svg>
+                  </a>
+                </div>
+              </article>
+            }
+          </div>
+        </div>
+      </section>
+    }
+
+    <!-- CTA Section -->
+    <section class="cta-section section">
+      <div class="container">
+        <div class="cta-box card">
+          <h2 class="cta-box__title">Daha Fazla İçerik İçin</h2>
+          <p class="cta-box__text muted">
+            CRM ve satış konularında güncel içerikler için blog sayfamızı ziyaret edin.
+          </p>
+          <a [routerLink]="['/haberler']" class="btn btn--primary">
+            Tüm Yazılar
+          </a>
+        </div>
+      </div>
+    </section>
+  }
+</div>
+
+<app-site-footer [productName]="productName" />

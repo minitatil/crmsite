@@ -1,0 +1,15 @@
+# Satix360 Security Contact Information
+
+Contact: mailto:security@satix360.com
+Expires: 2027-01-21T23:59:59.000Z
+Preferred-Languages: tr, en
+Canonical: https://satix360.com/.well-known/security.txt
+
+# Security Policy
+Policy: https://satix360.com/gizlilik
+
+# Acknowledgments
+Acknowledgments: https://satix360.com/security-acknowledgments
+
+# Our security team takes all security bugs seriously.
+# We appreciate your efforts to responsibly disclose your findings.

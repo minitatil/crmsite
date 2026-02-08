@@ -1,0 +1,102 @@
+<div class="pricing">
+  <div class="pricing__header">
+    <div class="pricing__toggle">
+      <button
+        type="button"
+        class="toggle-btn"
+        [class.toggle-btn--active]="!isYearly()"
+        (click)="!isYearly() ? null : toggleBilling()"
+      >
+        Aylık
+      </button>
+      <button
+        type="button"
+        class="toggle-btn"
+        [class.toggle-btn--active]="isYearly()"
+        (click)="isYearly() ? null : toggleBilling()"
+      >
+        Yıllık
+        <span class="toggle-badge">%20 tasarruf</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="pricing__grid">
+    @for (plan of plans; track plan.id) {
+      <article class="pricing-card card" [class.pricing-card--popular]="plan.popular">
+        @if (plan.popular) {
+          <div class="popular-ribbon">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M8 .5l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.4l-4.2 2.2.8-4.7L1.2 5.5l4.7-.7z"/>
+            </svg>
+            En Popüler
+          </div>
+        }
+
+        <div class="pricing-card__icon">
+          @if (plan.icon === 'rocket') {
+            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18.5 3c2.5 0 6.5 1.5 6.5 7.5 0 3-1.5 6-3 8l-1 1.5v3.5l-3.5 1.5-1.5-4-2.5-.5-2.5.5-1.5 4L6 23.5V20l-1-1.5c-1.5-2-3-5-3-8C2 4.5 6 3 8.5 3c1.5 0 3 .5 5.5 2.5C16.5 3.5 17 3 18.5 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <circle cx="10" cy="12" r="1.5" fill="currentColor"/>
+              <circle cx="18" cy="12" r="1.5" fill="currentColor"/>
+            </svg>
+          }
+          @if (plan.icon === 'chart') {
+            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 25h22M7 21V13m6 8V9m6 12V5m6 16v-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="7" cy="13" r="2" fill="currentColor"/>
+              <circle cx="13" cy="9" r="2" fill="currentColor"/>
+              <circle cx="19" cy="5" r="2" fill="currentColor"/>
+              <circle cx="25" cy="13" r="2" fill="currentColor"/>
+            </svg>
+          }
+          @if (plan.icon === 'shield') {
+            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M14 3l9 3v8c0 5.5-3.5 9-9 12-5.5-3-9-6.5-9-12V6l9-3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M10 14l3 3 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          }
+        </div>
+
+        <div class="pricing-card__header">
+          <h3 class="pricing-card__name">{{ plan.name }}</h3>
+          <p class="pricing-card__tagline muted">{{ plan.tagline }}</p>
+        </div>
+
+        <div class="pricing-card__price">
+          <div class="price-display">
+            <span class="price-display__amount">{{ formatPrice(plan) }}</span>
+            @if (plan.monthlyPrice >= 0) {
+              <span class="price-display__period muted">/ay</span>
+            }
+          </div>
+          @if (isYearly() && getSavings(plan) > 0) {
+            <div class="price-savings">
+              Yıllık %{{ getSavings(plan) }} tasarruf
+            </div>
+          }
+        </div>
+
+        <ul class="pricing-card__features">@for (feature of plan.features; track feature.text) {<li class="feature-item"><svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span class="feature-text">{{ feature.text }}@if (feature.tooltip) {<span class="feature-tooltip" [attr.data-tip]="feature.tooltip"><svg viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M8 15A7 7 0 108 1a7 7 0 000 14zm0-2A5 5 0 108 3a5 5 0 000 10zM8 6a1 1 0 011 1v4a1 1 0 11-2 0V7a1 1 0 011-1zm0-2a1 1 0 100 2 1 1 0 000-2z" clip-rule="evenodd"/></svg></span>}</span></li>}</ul>
+
+        <a
+          class="btn pricing-card__cta"
+          [class.btn--primary]="plan.popular"
+          [class.btn--ghost]="!plan.popular"
+          [href]="plan.ctaHref"
+        >
+          {{ plan.cta }}
+        </a>
+      </article>
+    }
+  </div>
+
+  <div class="pricing__footer">
+    <p class="muted">
+      Tüm planlar 14 gün ücretsiz deneme ile başlar. Kredi kartı gerekli değil.
+    </p>
+    <p class="muted">
+      Sorunuz mu var? <a href="mailto:sales@satix360.com" class="link">Satış ekibimizle görüşün</a>
+    </p>
+  </div>
+</div>

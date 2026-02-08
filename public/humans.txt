@@ -1,0 +1,18 @@
+# Humans.txt - Team information for Satix360
+
+/* TEAM */
+Company: Satix360
+Site: https://satix360.com
+Location: İstanbul, Türkiye
+
+/* THANKS */
+Special thanks to our amazing customers and partners
+
+/* SITE */
+Last update: 2026/01/21
+Language: Turkish / English
+Standards: HTML5, CSS3, JavaScript, TypeScript
+Components: Angular 20, SCSS
+Software: VS Code, Git
+SEO: Optimized for search engines
+Accessibility: WCAG 2.1 AA compliant

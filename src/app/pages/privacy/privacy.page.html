@@ -1,0 +1,121 @@
+<app-site-header [productName]="productName" [nav]="nav" />
+
+<div class="privacy-page">
+  <div class="container">
+    <!-- Hero Section -->
+    <section class="privacy-hero">
+      <div class="privacy-hero__badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2L4 6V12C4 17 8 21 12 22C16 21 20 17 20 12V6L12 2Z" stroke-linejoin="round"/>
+          <path d="M9 12L11 14L15 10" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>KVKK & GDPR Uyumlu</span>
+      </div>
+      <h1 class="privacy-hero__title">Gizlilik Politikası</h1>
+      <p class="privacy-hero__subtitle muted">
+        Kişisel verilerinizin korunması bizim için önceliktir. Bu politika, verilerinizin
+        nasıl toplandığını, kullanıldığını ve korunduğunu açıklar.
+      </p>
+      <div class="privacy-hero__meta">
+        <span class="meta-item">
+          <svg viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
+          </svg>
+          Son Güncelleme: {{ lastUpdated }}
+        </span>
+        <span class="meta-item">
+          <svg viewBox="0 0 20 20" fill="currentColor">
+            <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"/>
+          </svg>
+          Okunma Süresi: ~12 dakika
+        </span>
+      </div>
+    </section>
+
+    <!-- Table of Contents -->
+    <aside class="toc card">
+      <h2 class="toc__title">İçindekiler</h2>
+      <nav class="toc__nav">
+        <ul class="toc__list">
+          @for (section of sections; track section.id) {
+            <li class="toc__item">
+              <a [href]="'#' + section.id" class="toc__link">{{ section.title }}</a>
+            </li>
+          }
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Content Sections -->
+    <article class="privacy-content">
+      @for (section of sections; track section.id) {
+        <section [id]="section.id" class="content-section card">
+          <h2 class="content-section__title">{{ section.title }}</h2>
+
+          @for (paragraph of section.content; track paragraph) {
+            <p class="content-section__text">{{ paragraph }}</p>
+          }
+
+          @if (section.subsections) {
+            <div class="subsections">
+              @for (sub of section.subsections; track sub.subtitle) {
+                <div class="subsection">
+                  <h3 class="subsection__title">{{ sub.subtitle }}</h3>
+                  @if (sub.content.length === 1) {
+                    <p class="subsection__text">{{ sub.content[0] }}</p>
+                  } @else {
+                    <ul class="subsection__list">
+                      @for (item of sub.content; track item) {
+                        <li>{{ item }}</li>
+                      }
+                    </ul>
+                  }
+                </div>
+              }
+            </div>
+          }
+        </section>
+      }
+    </article>
+
+    <!-- Bottom CTA -->
+    <section class="privacy-cta card">
+      <div class="privacy-cta__content">
+        <h2 class="privacy-cta__title">Sorularınız mı var?</h2>
+        <p class="privacy-cta__text muted">
+          Gizlilik politikamız hakkında daha fazla bilgi almak veya verilerinizle ilgili
+          taleplerinizi iletmek için bizimle iletişime geçin.
+        </p>
+        <div class="privacy-cta__actions">
+          <a href="mailto:privacy@satix360.com" class="btn btn--primary">
+            <svg viewBox="0 0 20 20" fill="currentColor">
+              <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+              <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+            </svg>
+            privacy@satix360.com
+          </a>
+          <a href="/iletisim" class="btn btn--ghost">
+            İletişim Formu
+          </a>
+        </div>
+      </div>
+      <div class="privacy-cta__icon">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="100" r="80" stroke="url(#privacyGrad)" stroke-width="3" opacity="0.2"/>
+          <circle cx="100" cy="100" r="60" stroke="url(#privacyGrad)" stroke-width="3" opacity="0.4"/>
+          <circle cx="100" cy="100" r="40" fill="url(#privacyGrad)"/>
+          <path d="M100 60L100 100L120 80" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="100" cy="100" r="8" fill="#fff"/>
+          <defs>
+            <linearGradient id="privacyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#6366f1"/>
+              <stop offset="100%" stop-color="#8b5cf6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </section>
+  </div>
+</div>
+
+<app-site-footer [productName]="productName" />

@@ -1,0 +1,270 @@
+<app-site-header [productName]="productName" [nav]="nav" />
+
+<div class="solutions-page">
+  <!-- Hero Section -->
+  <section class="solutions-hero">
+    <div class="container">
+      <div class="solutions-hero__content">
+        <h1 class="solutions-hero__title">
+          İşinize Özel
+          <span class="gradient-text">CRM Çözümleri</span>
+        </h1>
+        <p class="solutions-hero__subtitle muted">
+          Satıştan desteğe, pazarlamadan analitiğe — her ihtiyacınız için profesyonel çözümler.
+          Sektörünüze ve iş modelinize uygun modüler yapı.
+        </p>
+      </div>
+
+      <div class="solutions-hero__illustration">
+        <svg viewBox="0 0 600 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Background -->
+          <circle cx="500" cy="100" r="80" fill="url(#solGrad1)" opacity="0.12"/>
+          <circle cx="100" cy="320" r="60" fill="url(#solGrad2)" opacity="0.1"/>
+
+          <!-- Connected nodes/modules -->
+          <g transform="translate(150, 100)">
+            <!-- Center hub -->
+            <circle cx="150" cy="100" r="45" fill="url(#solGrad3)" opacity="0.2"/>
+            <circle cx="150" cy="100" r="35" fill="url(#solGrad3)"/>
+            <text x="150" y="108" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">CRM</text>
+
+            <!-- Connected modules -->
+            <!-- Sales (top-left) -->
+            <line x1="150" y1="100" x2="50" y2="40" stroke="url(#solGrad4)" stroke-width="2" opacity="0.4"/>
+            <circle cx="50" cy="40" r="28" fill="#fff" stroke="url(#solGrad4)" stroke-width="3"/>
+            <path d="M40 45 L45 40 L50 50 L55 35 L60 40" stroke="url(#solGrad4)" stroke-width="2" fill="none"/>
+
+            <!-- Support (top-right) -->
+            <line x1="150" y1="100" x2="250" y2="40" stroke="url(#solGrad5)" stroke-width="2" opacity="0.4"/>
+            <circle cx="250" cy="40" r="28" fill="#fff" stroke="url(#solGrad5)" stroke-width="3"/>
+            <circle cx="250" cy="35" r="8" stroke="url(#solGrad5)" stroke-width="2" fill="none"/>
+            <path d="M242 43 Q250 48 258 43" stroke="url(#solGrad5)" stroke-width="2" fill="none"/>
+
+            <!-- Marketing (left) -->
+            <line x1="150" y1="100" x2="30" y2="130" stroke="url(#solGrad6)" stroke-width="2" opacity="0.4"/>
+            <circle cx="30" cy="130" r="28" fill="#fff" stroke="url(#solGrad6)" stroke-width="3"/>
+            <path d="M20 130 L30 120 L40 130 M30 120 L30 140" stroke="url(#solGrad6)" stroke-width="2"/>
+
+            <!-- Analytics (right) -->
+            <line x1="150" y1="100" x2="270" y2="130" stroke="url(#solGrad7)" stroke-width="2" opacity="0.4"/>
+            <circle cx="270" cy="130" r="28" fill="#fff" stroke="url(#solGrad7)" stroke-width="3"/>
+            <rect x="260" y="135" width="4" height="10" fill="url(#solGrad7)" rx="1"/>
+            <rect x="266" y="130" width="4" height="15" fill="url(#solGrad7)" rx="1"/>
+            <rect x="272" y="125" width="4" height="20" fill="url(#solGrad7)" rx="1"/>
+
+            <!-- Workflow (bottom-left) -->
+            <line x1="150" y1="100" x2="70" y2="170" stroke="url(#solGrad8)" stroke-width="2" opacity="0.4"/>
+            <circle cx="70" cy="170" r="28" fill="#fff" stroke="url(#solGrad8)" stroke-width="3"/>
+            <path d="M60 165 L65 170 L70 160 L75 170 L80 165" stroke="url(#solGrad8)" stroke-width="2" fill="none"/>
+
+            <!-- Mobile (bottom-right) -->
+            <line x1="150" y1="100" x2="230" y2="170" stroke="url(#solGrad9)" stroke-width="2" opacity="0.4"/>
+            <circle cx="230" cy="170" r="28" fill="#fff" stroke="url(#solGrad9)" stroke-width="3"/>
+            <rect x="220" y="162" width="20" height="26" rx="3" stroke="url(#solGrad9)" stroke-width="2" fill="none"/>
+            <line x1="227" y1="184" x2="233" y2="184" stroke="url(#solGrad9)" stroke-width="2"/>
+          </g>
+
+          <!-- Gradients -->
+          <defs>
+            <linearGradient id="solGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#6366f1"/>
+              <stop offset="100%" stop-color="#8b5cf6"/>
+            </linearGradient>
+            <linearGradient id="solGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ec4899"/>
+              <stop offset="100%" stop-color="#f43f5e"/>
+            </linearGradient>
+            <linearGradient id="solGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#6366f1"/>
+              <stop offset="100%" stop-color="#8b5cf6"/>
+            </linearGradient>
+            <linearGradient id="solGrad4" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#3b82f6"/>
+              <stop offset="100%" stop-color="#2563eb"/>
+            </linearGradient>
+            <linearGradient id="solGrad5" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#8b5cf6"/>
+              <stop offset="100%" stop-color="#7c3aed"/>
+            </linearGradient>
+            <linearGradient id="solGrad6" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#10b981"/>
+              <stop offset="100%" stop-color="#059669"/>
+            </linearGradient>
+            <linearGradient id="solGrad7" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#d97706"/>
+            </linearGradient>
+            <linearGradient id="solGrad8" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ec4899"/>
+              <stop offset="100%" stop-color="#db2777"/>
+            </linearGradient>
+            <linearGradient id="solGrad9" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#06b6d4"/>
+              <stop offset="100%" stop-color="#0891b2"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solutions Grid -->
+  <section class="solutions-grid-section section">
+    <div class="container">
+      <div class="solutions-grid">
+        @for (solution of solutions; track solution.id) {
+          <article class="solution-card card" [class]="getColorClass(solution.color)">
+            <div class="solution-card__header">
+              <div class="solution-card__icon">
+                @if (solution.icon === 'chart-up') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 17l6-6 4 4 8-8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M21 7v6h-6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                }
+                @if (solution.icon === 'headset') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 11a9 9 0 0118 0v4a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2a2 2 0 012-2h3M3 15h3a2 2 0 012 2v2a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke-linejoin="round"/>
+                  </svg>
+                }
+                @if (solution.icon === 'megaphone') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                }
+                @if (solution.icon === 'chart-bar') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                  </svg>
+                }
+                @if (solution.icon === 'workflow') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                }
+                @if (solution.icon === 'mobile') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                }
+              </div>
+              <div class="solution-card__title-group">
+                <h3 class="solution-card__title">{{ solution.title }}</h3>
+                <p class="solution-card__subtitle muted">{{ solution.subtitle }}</p>
+              </div>
+            </div>
+
+            <p class="solution-card__description">{{ solution.description }}</p>
+
+            <div class="solution-card__section">
+              <h4 class="solution-card__section-title">Temel Özellikler</h4>
+              <ul class="solution-card__features">@for (feature of solution.features; track feature) {<li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span>{{ feature }}</span></li>}</ul>
+            </div>
+
+            <div class="solution-card__section">
+              <h4 class="solution-card__section-title">Kullanım Senaryoları</h4>
+              <div class="solution-card__use-cases">
+                @for (useCase of solution.useCases; track useCase) {
+                  <span class="use-case-tag">{{ useCase }}</span>
+                }
+              </div>
+            </div>
+
+            <a href="mailto:sales@satix360.com?subject={{ solution.title }}%20Bilgi" class="btn btn--ghost solution-card__cta">
+              Detaylı Bilgi
+            </a>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Industries Section -->
+  <section class="industries-section section">
+    <div class="container">
+      <h2 class="section-title center">Sektörlere Özel Çözümler</h2>
+      <p class="section-subtitle center muted">
+        Her sektörün kendine özgü ihtiyaçları var. Satix360, iş modelinize uygun esnek yapısıyla
+        tüm sektörlerde kullanılabilir.
+      </p>
+
+      <div class="industries-grid">
+        @for (industry of industries; track industry.name) {
+          <div class="industry-card card">
+            <div class="industry-card__icon">
+              @if (industry.icon === 'cart') {
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              }
+              @if (industry.icon === 'bank') {
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              }
+              @if (industry.icon === 'health') {
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke-linejoin="round"/>
+                  <path d="M12 6v8m-4-4h8" stroke-linecap="round"/>
+                </svg>
+              }
+              @if (industry.icon === 'education') {
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 14l9-5-9-5-9 5 9 5z"/>
+                  <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+                  <path d="M12 14l9-5v6.5a2.5 2.5 0 01-1.5 2.3L12 21l-7.5-3.2a2.5 2.5 0 01-1.5-2.3V9l9 5z" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              }
+              @if (industry.icon === 'building') {
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              }
+              @if (industry.icon === 'travel') {
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              }
+              @if (industry.icon === 'factory') {
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 3v2m6-2v2M9 19v-6a2 2 0 012-2h2a2 2 0 012 2v6a2 2 0 01-2 2h-2a2 2 0 01-2-2zm12-2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                </svg>
+              }
+              @if (industry.icon === 'consulting') {
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              }
+            </div>
+            <h3 class="industry-card__name">{{ industry.name }}</h3>
+            <p class="industry-card__description muted">{{ industry.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section section">
+    <div class="container">
+      <div class="cta-box card">
+        <h2 class="cta-box__title">İhtiyacınıza Özel Çözüm</h2>
+        <p class="cta-box__text muted">
+          Hangi çözümün size uygun olduğundan emin değil misiniz?
+          Uzman ekibimiz sizinle iletişime geçsin, ücretsiz danışmanlık alalım.
+        </p>
+        <div class="cta-box__actions">
+          <a href="mailto:sales@satix360.com" class="btn btn--primary">
+            Danışmanlık Talep Et
+          </a>
+          <a href="/iletisim" class="btn btn--ghost">
+            İletişim
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<app-site-footer [productName]="productName" />

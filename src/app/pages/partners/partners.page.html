@@ -1,0 +1,141 @@
+<app-site-header [productName]="productName" [nav]="nav" />
+
+<div class="partners-page">
+  <!-- Hero Section -->
+  <section class="partners-hero">
+    <div class="container">
+      <div class="partners-hero__content">
+        <div class="partners-hero__badge">
+          <svg viewBox="0 0 20 20" fill="currentColor">
+            <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+          </svg>
+          <span>Referanslarımız</span>
+        </div>
+
+        <h1 class="partners-hero__title">
+          <span class="gradient-text">Mutlu Müşterilerimiz</span>
+          Başarı Hikayelerimiz
+        </h1>
+
+        <p class="partners-hero__subtitle muted">
+          Satix360 kullanan şirketler satış süreçlerini, müşteri ilişkilerini ve operasyonel
+          verimliliği nasıl artırdı? Gerçek hikayeler, gerçek sonuçlar.
+        </p>
+
+        <!-- Stats -->
+        <div class="partners-hero__stats">
+          @for (stat of stats; track stat.label) {
+            <div class="stat-card">
+              <div class="stat-card__value">{{ stat.value }}</div>
+              <div class="stat-card__label">{{ stat.label }}</div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Industries Section -->
+  <section class="industries-section section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Hizmet Verdiğimiz Sektörler</h2>
+        <p class="section-subtitle muted">
+          Farklı sektörlerden yüzlerce şirket Satix360 ile işlerini büyütüyor
+        </p>
+      </div>
+
+      <div class="industries-grid">
+        @for (industry of industries; track industry) {
+          <div class="industry-badge">
+            <svg viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+            </svg>
+            {{ industry }}
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Partners Grid -->
+  <section class="partners-section section">
+    <div class="container">
+      <div class="partners-grid">
+        @for (partner of partners; track partner.id) {
+          <article class="partner-card card">
+            <div class="partner-card__header">
+              <div class="partner-card__logo">
+                <img [src]="partner.logo" [alt]="partner.name + ' Logo'" [title]="partner.name" loading="lazy" />
+              </div>
+              <div class="partner-card__info">
+                <h3 class="partner-card__name">{{ partner.name }}</h3>
+                <span class="partner-card__industry">{{ partner.industry }}</span>
+              </div>
+            </div>
+
+            <blockquote class="partner-card__testimonial">
+              <svg class="quote-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+              </svg>
+              {{ partner.testimonial }}
+            </blockquote>
+
+            <div class="partner-card__representative">
+              <div class="rep-avatar">
+                {{ partner.representative.charAt(0) }}
+              </div>
+              <div class="rep-info">
+                <div class="rep-name">{{ partner.representative }}</div>
+                <div class="rep-position muted">{{ partner.position }}</div>
+              </div>
+            </div>
+
+            @if (partner.results && partner.results.length > 0) {
+              <div class="partner-card__results">
+                @for (result of partner.results; track result.metric) {
+                  <div class="result-item">
+                    <div class="result-value">{{ result.value }}</div>
+                    <div class="result-metric muted">{{ result.metric }}</div>
+                  </div>
+                }
+              </div>
+            }
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section section">
+    <div class="container">
+      <div class="cta-box card">
+        <div class="cta-box__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+          </svg>
+        </div>
+
+        <div class="cta-box__content">
+          <h2 class="cta-box__title">Siz de Başarı Hikayenizi Yazın</h2>
+          <p class="cta-box__text muted">
+            Satix360 ile satış süreçlerinizi optimize edin, müşteri memnuniyetini artırın
+            ve işinizi bir sonraki seviyeye taşıyın.
+          </p>
+        </div>
+
+        <div class="cta-box__actions">
+          <a href="mailto:sales@satix360.com" class="btn btn--primary">
+            Ücretsiz Demo
+          </a>
+          <a href="/iletisim" class="btn btn--ghost">
+            İletişime Geçin
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<app-site-footer [productName]="productName" />

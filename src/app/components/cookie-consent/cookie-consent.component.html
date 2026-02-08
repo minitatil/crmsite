@@ -1,0 +1,90 @@
+@if (isVisible()) {
+  <div class="cookie-consent" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-desc">
+    <div class="cookie-consent__container">
+      <div class="cookie-consent__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <circle cx="8" cy="10" r="1.5" fill="currentColor"/>
+          <circle cx="16" cy="10" r="1.5" fill="currentColor"/>
+          <circle cx="12" cy="15" r="1.5" fill="currentColor"/>
+          <circle cx="8" cy="16" r="1" fill="currentColor"/>
+          <circle cx="16" cy="16" r="1" fill="currentColor"/>
+        </svg>
+      </div>
+
+      <div class="cookie-consent__content">
+        <h2 id="cookie-title" class="cookie-consent__title">🍪 Çerez Kullanımı</h2>
+        <p id="cookie-desc" class="cookie-consent__text">
+          Daha iyi bir deneyim sunmak için çerezler kullanıyoruz. Tercihlerinizi özelleştirebilir
+          veya tümünü kabul edebilirsiniz.
+          <a href="/gizlilik#cerezler" class="cookie-consent__link">Detaylı bilgi</a>
+        </p>
+
+        @if (showDetails()) {
+          <div class="cookie-preferences">
+            @for (cookie of cookieTypes; track cookie.id) {
+              <label class="cookie-preference-item">
+                <div class="cookie-preference-item__info">
+                  <div class="cookie-preference-item__name">{{ cookie.name }}</div>
+                  <div class="cookie-preference-item__desc">{{ cookie.description }}</div>
+                </div>
+                <div class="cookie-preference-item__toggle">
+                  @if (cookie.required) {
+                    <span class="toggle-required">Gerekli</span>
+                  } @else {
+                    <input
+                      type="checkbox"
+                      [checked]="cookie.enabled()"
+                      (change)="cookie.enabled.set(!cookie.enabled())"
+                      class="toggle-checkbox"
+                    />
+                    <span class="toggle-switch"></span>
+                  }
+                </div>
+              </label>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="cookie-consent__actions">
+        <button
+          type="button"
+          (click)="toggleDetails()"
+          class="btn btn--ghost btn--sm cookie-consent__btn"
+        >
+          @if (showDetails()) {
+            Gizle
+          } @else {
+            Özelleştir
+          }
+        </button>
+
+        @if (showDetails()) {
+          <button
+            type="button"
+            (click)="customizeCookies()"
+            class="btn btn--primary btn--sm cookie-consent__btn"
+          >
+            Kaydet
+          </button>
+        } @else {
+          <button
+            type="button"
+            (click)="acceptNecessary()"
+            class="btn btn--ghost btn--sm cookie-consent__btn"
+          >
+            Sadece Gerekli
+          </button>
+          <button
+            type="button"
+            (click)="acceptAll()"
+            class="btn btn--primary btn--sm cookie-consent__btn"
+          >
+            Tümünü Kabul Et
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+}

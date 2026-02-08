@@ -1,0 +1,242 @@
+<app-site-header [productName]="productName" [nav]="nav" />
+
+<div class="pricing-page">
+  <!-- Hero Section -->
+  <section class="pricing-hero">
+    <div class="container">
+      <div class="pricing-hero__badge">
+        <svg viewBox="0 0 20 20" fill="currentColor">
+          <path d="M8.433 7.418c.155-.103.346-.196.567-.267v1.698a2.305 2.305 0 01-.567-.267C8.07 8.34 8 8.114 8 8c0-.114.07-.34.433-.582zM11 12.849v-1.698c.22.071.412.164.567.267.364.243.433.468.433.582 0 .114-.07.34-.433.582a2.305 2.305 0 01-.567.267z"/>
+          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-13a1 1 0 10-2 0v.092a4.535 4.535 0 00-1.676.662C6.602 6.234 6 7.009 6 8c0 .99.602 1.765 1.324 2.246.48.32 1.054.545 1.676.662v1.941c-.391-.127-.68-.317-.843-.504a1 1 0 10-1.51 1.31c.562.649 1.413 1.076 2.353 1.253V15a1 1 0 102 0v-.092a4.535 4.535 0 001.676-.662C13.398 13.766 14 12.991 14 12c0-.99-.602-1.765-1.324-2.246A4.535 4.535 0 0011 9.092V7.151c.391.127.68.317.843.504a1 1 0 101.511-1.31c-.563-.649-1.413-1.076-2.354-1.253V5z" clip-rule="evenodd"/>
+        </svg>
+        <span>Şeffaf Fiyatlandırma</span>
+      </div>
+
+      <h1 class="pricing-hero__title">
+        Her Ölçekteki İşletme İçin
+        <span class="gradient-text">Uygun Plan</span>
+      </h1>
+
+      <p class="pricing-hero__subtitle muted">
+        14 gün ücretsiz deneme, kredi kartı gerekmez. İstediğiniz zaman iptal edebilir,
+        plan değiştirebilir veya durdurabilirsiniz.
+      </p>
+
+      <div class="pricing-hero__features">
+        <div class="feature-badge">
+          <svg viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+          </svg>
+          <span>Kredi kartı gerektirmez</span>
+        </div>
+        <div class="feature-badge">
+          <svg viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+          </svg>
+          <span>İstediğiniz zaman iptal</span>
+        </div>
+        <div class="feature-badge">
+          <svg viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+          </svg>
+          <span>Para iade garantisi</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Component -->
+  <section class="pricing-section section">
+    <div class="container">
+      <app-pricing />
+    </div>
+  </section>
+
+  <!-- Comparison Table -->
+  <section class="comparison-section section">
+    <div class="container">
+      <h2 class="section-title center">Detaylı Karşılaştırma</h2>
+      <p class="section-subtitle center muted">
+        Tüm planların özelliklerini karşılaştırın, size en uygun olanı seçin
+      </p>
+
+      <div class="comparison-table-wrapper card">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th class="feature-column">Özellik</th>
+              <th class="plan-column">Start</th>
+              <th class="plan-column plan-column--popular">Growth</th>
+              <th class="plan-column">Enterprise</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="feature-name">Kullanıcı Sayısı</td>
+              <td>3</td>
+              <td>25</td>
+              <td>Sınırsız</td>
+            </tr>
+            <tr>
+              <td class="feature-name">CRM & Pipeline</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td class="feature-name">Destek Ticket Sistemi</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td class="feature-name">E-posta Entegrasyonu</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td class="feature-name">Mobil Uygulama</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td class="feature-name">Özel Raporlar</td>
+              <td>1</td>
+              <td>Sınırsız</td>
+              <td>Sınırsız</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Otomasyon Kuralları</td>
+              <td><span class="cross">×</span></td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td class="feature-name">API Erişimi</td>
+              <td><span class="cross">×</span></td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td class="feature-name">Webhook Desteği</td>
+              <td><span class="cross">×</span></td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td class="feature-name">SSO / SAML</td>
+              <td><span class="cross">×</span></td>
+              <td><span class="cross">×</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td class="feature-name">Özel Rol & Yetki</td>
+              <td><span class="cross">×</span></td>
+              <td><span class="cross">×</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td class="feature-name">Dedike Hesap Yöneticisi</td>
+              <td><span class="cross">×</span></td>
+              <td><span class="cross">×</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td class="feature-name">7/24 Öncelikli Destek</td>
+              <td><span class="cross">×</span></td>
+              <td><span class="cross">×</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td class="feature-name">Destek Seviyesi</td>
+              <td>Topluluk</td>
+              <td>E-posta</td>
+              <td>7/24 Premium</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq-section section">
+    <div class="container">
+      <h2 class="section-title center">Sıkça Sorulan Sorular</h2>
+
+      <div class="faq-grid">
+        <details class="faq-item card">
+          <summary class="faq-question">Ücretsiz deneme süresi nasıl çalışır?</summary>
+          <div class="faq-answer muted">
+            14 gün boyunca tüm özelliklere tam erişim sağlarsınız. Kredi kartı bilgisi gerekmez.
+            Deneme süresi bittiğinde otomatik ücretlendirme yapılmaz.
+          </div>
+        </details>
+
+        <details class="faq-item card">
+          <summary class="faq-question">Plan nasıl değiştirilir?</summary>
+          <div class="faq-answer muted">
+            Hesap ayarlarından istediğiniz zaman plan değiştirebilirsiniz. Yükseltme anında aktif olur,
+            düşürme ise sonraki faturalandırma döneminde geçerli olur.
+          </div>
+        </details>
+
+        <details class="faq-item card">
+          <summary class="faq-question">İptal politikanız nedir?</summary>
+          <div class="faq-answer muted">
+            İstediğiniz zaman iptal edebilirsiniz. İptal sonrası mevcut dönem sonuna kadar
+            hizmete erişiminiz devam eder. Verilerinizi 90 gün boyunca saklarız.
+          </div>
+        </details>
+
+        <details class="faq-item card">
+          <summary class="faq-question">Hangi ödeme yöntemlerini kabul ediyorsunuz?</summary>
+          <div class="faq-answer muted">
+            Kredi kartı, banka kartı ve havale/EFT ile ödeme yapabilirsiniz. Kurumsal müşteriler
+            için fatura kesimi yapıyoruz.
+          </div>
+        </details>
+
+        <details class="faq-item card">
+          <summary class="faq-question">Veri güvenliği nasıl sağlanıyor?</summary>
+          <div class="faq-answer muted">
+            ISO 27001 sertifikalıyız. Tüm veriler AES-256 ile şifrelenir, SSL/TLS ile iletilir.
+            Düzenli penetrasyon testleri ve güvenlik denetimleri yaparız.
+          </div>
+        </details>
+
+        <details class="faq-item card">
+          <summary class="faq-question">Kullanıcı limiti aşılırsa ne olur?</summary>
+          <div class="faq-answer muted">
+            Limiti aşmadan önce e-posta ile bilgilendirilirsiniz. İsterseniz plan yükseltebilir
+            veya kullanıcı sayısını azaltabilirsiniz.
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section section">
+    <div class="container">
+      <div class="cta-box card">
+        <h2 class="cta-box__title">Hala Emin Değil misiniz?</h2>
+        <p class="cta-box__text muted">
+          Ekibimizle görüşün, size özel demo yapalım ve sorularınızı cevaplayalım.
+        </p>
+        <div class="cta-box__actions">
+          <a href="mailto:sales@satix360.com" class="btn btn--primary">
+            Demo Talep Et
+          </a>
+          <a href="/iletisim" class="btn btn--ghost">
+            İletişime Geçin
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<app-site-footer [productName]="productName" />
